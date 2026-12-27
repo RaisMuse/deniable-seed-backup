@@ -70,6 +70,12 @@
 </head>
 <body>
 <main>
+  <div id="hostedWarn" hidden style="background:#2a1a08;border:1px solid #b7791f;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:14px;line-height:1.5">
+    <strong style="color:#f5c66b">⚠️ You are viewing the hosted copy.</strong>
+    Never type real words into a website. Download this file, verify its
+    SHA-256, and open it offline (airplane mode) on a trusted device.
+    Testing here with a disposable phrase is fine.
+  </div>
   <h1>🔐 24 Words</h1>
   <p class="sub">Your 24 words + a password of any length generate a file.
   Later, the file + password generate the words back. Any password generates 24 valid
@@ -560,6 +566,11 @@ $("btnClearRec").onclick = () => {
   $("fileIn").value = ""; $("hexIn").value = ""; $("pinRec").value = "";
   setMsg($("msgRec"), ""); $("recOut").innerHTML = "";
 };
+</script>
+<script>
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    document.getElementById('hostedWarn').hidden = false;
+  }
 </script>
 </body>
 </html>
