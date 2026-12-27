@@ -1,26 +1,24 @@
 ---
-name: Bug / problema
-about: Algo não funcionou como esperado
+name: Bug / problem
+about: Something did not work as expected
 title: ""
 labels: bug
 ---
 
 <!--
-⚠️⚠️⚠️ PARE. NUNCA cole aqui suas palavras reais, sua senha ou o conteúdo
-do seu arquivo gerado. Issue é pública e permanente: quem ler, leva seus
-fundos. Use SOMENTE frases de teste descartáveis (ex.: as da SPEC.md).
-
-⚠️ NEVER paste your real words, password or generated file here.
-Issues are public and permanent. Test phrases only.
+⚠️⚠️⚠️ STOP. NEVER paste your real words, your password or the contents
+of your generated file here. Issues are public and permanent: whoever
+reads it takes your funds. Use ONLY disposable test phrases (e.g. the
+ones in SPEC.md).
 -->
 
-**O que aconteceu?**
+**What happened?**
 
 
-**O que você esperava?**
+**What did you expect?**
 
 
-**Como reproduzir (só com frase de teste descartável):**
+**How to reproduce (disposable test phrase only):**
 
 
-**Ambiente:** aparelho / sistema / navegador / modo (com sal ou determinístico)
+**Environment:** device / OS / browser / mode (salted or deterministic)

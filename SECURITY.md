@@ -1,31 +1,31 @@
-# Política de segurança
+# Security policy
 
-Este projeto lida com backups de seed phrase. Falhas aqui podem custar
-dinheiro real de quem usar — reporte com responsabilidade.
+This project deals with seed-phrase backups. Flaws here can cost real
+money for whoever uses it — report responsibly.
 
-## Como reportar
+## How to report
 
-- **Não** abra issue pública com detalhes exploráveis antes de contato
-  privado com os mantenedores.
-- Envie a descrição, impacto e um exemplo reproduzível **com frases de
-  teste descartáveis** — nunca com palavras, senhas ou arquivos reais.
-- Dê um prazo razoável para correção antes de divulgação pública.
+- Do **not** open a public issue with exploitable details before private
+  contact with the maintainers.
+- Send a description, impact and a reproducible example **with disposable
+  test phrases** — never with real words, passwords or files.
+- Allow a reasonable time for a fix before public disclosure.
 
-## Escopo
+## Scope
 
-- Correção do algoritmo e das implementações (HTML e Python).
-- Divergência entre implementações ou da especificação (SPEC.md).
-- Vazamento de dados pela ferramenta (rede, armazenamento, clipboard).
-- Avisos de segurança enganosos na interface ou documentação.
+- Correctness of the algorithm and the implementations (HTML and Python).
+- Divergence between implementations or from the specification (SPEC.md).
+- Data leakage by the tool (network, storage, clipboard).
+- Misleading security claims in the interface or documentation.
 
-## Fora de escopo
+## Out of scope
 
-- Senha fraca escolhida pelo usuário (documentado no README/AUDITORIA).
-- Aparelho comprometido, malware, coerção física.
-- Perda do arquivo ou esquecimento da senha (sem recuperação, por desenho).
+- Weak passwords chosen by the user (documented in the README/AUDIT).
+- Compromised devices, malware, physical coercion.
+- Loss of the file or a forgotten password (no recovery, by design).
 
-## Verificação de releases
+## Verifying releases
 
-Cada release publica o SHA-256 de `ferramenta-24-palavras.html`. Confira o
-hash antes de usar e rode a ferramenta offline. Nunca digite palavras reais
-numa página hospedada.
+Each release publishes the SHA-256 of `24-words-tool.html`. Check the
+hash before use and run the tool offline. Never type real words into a
+hosted page.

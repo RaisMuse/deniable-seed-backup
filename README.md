@@ -1,69 +1,68 @@
-# 24 Palavras — backup negável de seed BIP39
+# 24 Words — deniable BIP39 seed backup
 
-**Português** · [English](README.en.md)
+[Português](README.pt.md) · **English**
 
-> **Status: experimental. Não use com valores que você não pode perder sem
-> antes testar o ciclo completo gerar → recuperar com senha certa e errada,
-> e ler o modelo de ameaça abaixo.**
+> **Status: experimental. Do not use with funds you cannot lose before
+> testing the full generate → recover cycle with the right and a wrong
+> password, and reading the threat model below.**
 
-Suas 24 palavras + uma senha geram um arquivo minúsculo (32 ou 48 bytes).
-Depois, o arquivo + a senha geram as palavras de volta. **Qualquer senha gera
-24 palavras BIP39 válidas** — só a senha certa gera as suas. Não existe erro
-de senha, porque não existe verificação nenhuma: é criptografia negável
-(*deniable encryption*) aplicada ao backup da seed.
+Your 24 words + a password generate a tiny file (32 or 48 bytes). Later,
+the file + the password generate the words back. **Any password generates
+24 valid BIP39 words — only the right one generates yours.** There is no
+wrong-password error, because there is no verification at all: this is
+deniable encryption applied to seed backup.
 
-## Como usar (com segurança)
+## Safe use
 
-1. Baixe `ferramenta-24-palavras.html` e **verifique o hash SHA-256**
-   publicado na release.
-2. Abra o arquivo **offline** (modo avião), num aparelho confiável.
-   Nunca digite suas palavras num site hospedado — nem neste projeto, se um
-   dia houver uma página de demonstração.
-3. Gere o arquivo (modo **com sal**, o padrão), guarde cópias em dois lugares
-   diferentes e **teste a recuperação na hora**.
-4. Anote junto do backup um identificador da carteira (fingerprint ou
-   primeiro endereço) para conferir na recuperação futura. Isso não revela
-   as palavras.
-5. Perdeu o arquivo ou esqueceu a senha = perdeu o acesso. Não há reset.
+1. Download `24-words-tool.html` and **verify the SHA-256** in
+   [SHA256SUMS](SHA256SUMS).
+2. Open the file **offline** (airplane mode) on a trusted device. Never
+   type your words into a hosted website — including this project's page,
+   which is download-only.
+3. Generate the file (**salted mode**, the default), keep copies in two
+   different places, and **test recovery immediately**.
+4. Write a wallet identifier (fingerprint or first address) next to the
+   backup so you can verify future recovery. It does not reveal the words.
+5. Lose the file or forget the password = lose access. There is no reset.
 
-Alternativa sem navegador: `recuperar.py` (Python 3, só biblioteca padrão),
-intercambiável com o HTML.
+No-browser alternative: `recover.py` (Python 3, standard library only),
+interchangeable with the HTML tool.
 
-## Como funciona
+## How it works
 
-- 24 palavras BIP39 (inglês) = 32 bytes de entropia + checksum.
-- Chave = PBKDF2-HMAC-SHA256(senha, sal, 4.000.000 iterações, 32 bytes).
-- Arquivo = entropia XOR chave. Sem cabeçalho, sem autenticação.
-- Modo com sal (48 bytes): sal aleatório de 16 bytes prefixado.
-- Modo determinístico (32 bytes, avançado): sal fixo; mesmas palavras +
-  mesma senha geram o mesmo arquivo — e uma tabela pré-calculada de senhas
-  serve contra todos os usuários. Prefira o modo com sal.
+- 24 BIP39 words (English) = 32 bytes of entropy + checksum.
+- Key = PBKDF2-HMAC-SHA256(password, salt, 4,000,000 iterations, 32 bytes).
+- File = entropy XOR key. No header, no authentication.
+- Salted mode (48 bytes): random 16-byte salt prefixed.
+- Deterministic mode (32 bytes, advanced): fixed salt; same words + same
+  password always produce the same file — and one precomputed password
+  table attacks every user. Prefer salted mode.
 
-Especificação congelada e vetores de teste: [SPEC.md](SPEC.md).
-Auditoria e limites conhecidos: [AUDITORIA.md](AUDITORIA.md).
+Frozen specification and test vectors: [SPEC.md](SPEC.md).
+Audit and known limits: [AUDIT.md](AUDIT.md).
 
-## Modelo de ameaça — o que isto protege e o que não protege
+## Threat model — what this does and does not protect
 
-**Protege:** quem encontra só o arquivo não lê as palavras nem prova qual
-frase é a verdadeira; uma senha entregue sob coerção abre uma carteira
-válida qualquer.
+**Protects:** whoever finds only the file cannot read the words or prove
+which phrase is real; a password surrendered under coercion opens some
+valid wallet.
 
-**Não protege:**
+**Does not protect against:**
 
-- **Senha fraca ou reusada.** É o elo fraco. O medidor estima força
-  supondo aleatoriedade; palavra, nome, data ou senha já vazada valem
-  muito menos.
-- **Aparelho comprometido.** Malware, keylogger, gravação de tela ou
-  clipboard sincronizado na nuvem derrotam qualquer desenho.
-- **Ataque com endereços conhecidos.** Quem tem o arquivo pode gerar
-  frases candidatas e conferir saldos on-chain.
-- **Perda.** Sem arquivo ou sem senha, não há recuperação.
-- **Coerção que não acredita no isca.** A matemática nega a prova, não a
-  suspeita.
+- **Weak or reused passwords.** The weakest link. The strength meter
+  assumes randomness; words, names, dates or leaked passwords are worth
+  far less.
+- **Compromised devices.** Malware, keyloggers, screen recording or
+  cloud-synced clipboards defeat any design.
+- **Attackers who know your addresses.** They can generate candidate
+  phrases and check on-chain balances.
+- **Loss.** No file or no password, no recovery.
+- **Coercion that does not believe the decoy.** The math denies proof,
+  not suspicion.
 
-Para valores altos, considere também passphrase BIP39, Seed XOR, SLIP39 ou
-multisig — este projeto é uma camada de backup, não uma carteira.
+For large amounts, also consider a BIP39 passphrase, Seed XOR, SLIP39 or
+multisig — this project is a backup layer, not a wallet.
 
-## Licença
+## Licence
 
-MIT — veja [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).

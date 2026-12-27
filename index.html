@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>24 Palavras — backup negável de seed BIP39</title>
-<meta name="description" content="Suas 24 palavras + uma senha geram um arquivo minúsculo. Qualquer senha gera 24 palavras válidas — só a certa gera as suas. Ferramenta offline, sem dependências.">
+<title>24 Words — deniable BIP39 seed backup</title>
+<meta name="description" content="Your 24 words + a password generate a tiny file. Any password yields a valid phrase; only the right one yields yours. Offline tool, no dependencies.">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -39,76 +39,76 @@
 </head>
 <body>
 <main>
-  <span class="tag">experimental · código aberto · offline</span>
-  <h1>24 Palavras — backup negável de seed BIP39</h1>
-  <p class="lead">Suas 24 palavras + uma senha geram um arquivo minúsculo
-  (32 ou 48 bytes). Depois, o arquivo + a senha geram as palavras de volta.
-  <strong>Qualquer senha gera 24 palavras BIP39 válidas — só a senha certa
-  gera as suas.</strong> Não existe erro de senha, porque não existe
-  verificação nenhuma.</p>
+  <span class="tag">experimental · open source · offline</span>
+  <h1>24 Words — deniable BIP39 seed backup</h1>
+  <p class="lead">Your 24 words + a password generate a tiny file
+  (32 or 48 bytes). Later, the file + the password generate the words back.
+  <strong>Any password generates 24 valid BIP39 words — only the right one
+  generates yours.</strong> There is no wrong-password error, because there
+  is no verification at all.</p>
 
   <div class="warn">
-    <strong>⚠️ Nunca digite suas palavras reais num site — nem neste.</strong>
-    Esta página é só apresentação e download. A ferramenta de verdade é o
-    arquivo baixado, aberto <strong>offline</strong> (modo avião) num
-    aparelho confiável. Página hospedada pode servir código adulterado sem
-    você perceber.
+    <strong>⚠️ Never type your real words into a website — including this one.</strong>
+    This page is presentation and download only. The real tool is the
+    downloaded file, opened <strong>offline</strong> (airplane mode) on a
+    trusted device. A hosted page can serve tampered code without you
+    noticing.
   </div>
 
   <div class="card">
-    <h2 style="margin-top:0">Baixar a ferramenta</h2>
-    <p>Arquivo HTML único, sem dependências, sem rede, sem armazenamento.</p>
-    <a class="btn" href="ferramenta-24-palavras.html" download>⬇ ferramenta-24-palavras.html</a>
-    <p>Confira o SHA-256 antes de usar:</p>
-    <span class="hash">7ef81a51490c6e354f11e48f9e8267946790a504599434b222e9225ea81e76d4</span>
+    <h2 style="margin-top:0">Download the tool</h2>
+    <p>Single HTML file, no dependencies, no network, no storage.</p>
+    <a class="btn" href="24-words-tool.html" download>⬇ 24-words-tool.html</a>
+    <p>Verify the SHA-256 before use:</p>
+    <span class="hash">3a7db113e72b4b7824d20766c828935d3233fea4484390259b1ac4fc95814498</span>
     <ul>
-      <li>macOS / Linux: <code>shasum -a 256 ferramenta-24-palavras.html</code></li>
-      <li>Windows: <code>certutil -hashfile ferramenta-24-palavras.html SHA256</code></li>
+      <li>macOS / Linux: <code>shasum -a 256 24-words-tool.html</code></li>
+      <li>Windows: <code>certutil -hashfile 24-words-tool.html SHA256</code></li>
     </ul>
-    <p>Se o hash não bater, não use — baixe de novo do
-    <a href="https://github.com/RaisMuse/deniable-seed-backup">repositório</a>.</p>
+    <p>If the hash does not match, do not use it — download again from the
+    <a href="https://github.com/RaisMuse/deniable-seed-backup">repository</a>.</p>
   </div>
 
-  <h2>Como usar</h2>
+  <h2>How to use</h2>
   <ol>
-    <li>Baixe a ferramenta e verifique o hash acima.</li>
-    <li>Abra o arquivo offline (modo avião), num aparelho confiável.</li>
-    <li>Gere o arquivo no modo <strong>com sal</strong> (o padrão) com uma
-        senha forte e única — ela é o elo fraco do sistema.</li>
-    <li>Guarde cópias do arquivo em dois lugares diferentes e
-        <strong>teste a recuperação na hora</strong>, com a senha certa e
-        uma errada.</li>
-    <li>Anote junto do backup um identificador da carteira (fingerprint ou
-        primeiro endereço) para conferir no futuro. Isso não revela as
-        palavras.</li>
+    <li>Download the tool and verify the hash above.</li>
+    <li>Open the file offline (airplane mode) on a trusted device.</li>
+    <li>Generate the file in <strong>salted mode</strong> (the default) with
+        a strong, unique password — it is the weakest link.</li>
+    <li>Keep copies of the file in two different places and
+        <strong>test recovery immediately</strong>, with the right password
+        and a wrong one.</li>
+    <li>Write a wallet identifier (fingerprint or first address) next to
+        the backup to verify future recovery. It does not reveal the
+        words.</li>
   </ol>
-  <p>Perdeu o arquivo ou esqueceu a senha = perdeu o acesso. Não há reset.</p>
+  <p>Lose the file or forget the password = lose access. There is no reset.</p>
 
-  <h2>Como funciona</h2>
-  <p>24 palavras BIP39 são 32 bytes de entropia. A senha deriva uma chave com
-  PBKDF2-HMAC-SHA256 (4 milhões de iterações) e o arquivo é a entropia XOR a
-  chave — sem cabeçalho, sem autenticação. Recuperar é inverter o XOR, por
-  isso qualquer senha produz uma frase válida. A matemática é conhecida
-  (criptografia negável, Seed XOR, passphrase BIP39); a contribuição aqui é
-  o pacote simples e auditável.</p>
+  <h2>How it works</h2>
+  <p>24 BIP39 words are 32 bytes of entropy. The password derives a key
+  with PBKDF2-HMAC-SHA256 (4 million iterations) and the file is the entropy
+  XOR the key — no header, no authentication. Recovery inverts the XOR, so
+  any password produces a valid phrase. The math is known (deniable
+  encryption, Seed XOR, BIP39 passphrase); the contribution here is the
+  simple, auditable package.</p>
 
-  <h2>Limites honestos</h2>
+  <h2>Honest limits</h2>
   <ul>
-    <li>Senha fraca ou reusada derrota o sistema — use o medidor da
-        ferramenta como piso, não como garantia.</li>
-    <li>Aparelho comprometido (malware, gravação de tela, clipboard na
-        nuvem) derrota qualquer desenho.</li>
-    <li>Quem tem o arquivo e conhece seus endereços pode testar senhas e
-        conferir saldos on-chain.</li>
-    <li>Para valores altos, considere também passphrase BIP39, Seed XOR,
-        SLIP39 ou multisig.</li>
+    <li>A weak or reused password defeats the system — treat the tool's
+        strength meter as a floor, not a guarantee.</li>
+    <li>A compromised device (malware, screen recording, cloud clipboard)
+        defeats any design.</li>
+    <li>Whoever has the file and knows your addresses can test passwords
+        and check on-chain balances.</li>
+    <li>For large amounts, also consider a BIP39 passphrase, Seed XOR,
+        SLIP39 or multisig.</li>
   </ul>
 
   <footer>
-    Código, especificação congelada, vetores de teste e auditoria completa no
+    Code, frozen specification, test vectors and full audit on
     <a href="https://github.com/RaisMuse/deniable-seed-backup">GitHub</a>.
-    Achou uma falha? Veja o <code>SECURITY.md</code> do repositório — e nunca
-    reporte com palavras ou arquivos reais. · <a href="en.html">English</a>
+    Found a flaw? See the repository <code>SECURITY.md</code> — and never
+    report with real words or files. · <a href="pt.html">Português</a>
   </footer>
 </main>
 </body>
