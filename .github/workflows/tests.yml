@@ -1,0 +1,19 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  spec-v1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: SPEC vectors and round-trips
+        run: python3 -m unittest discover -s tests -v
+      - name: Published hashes match
+        run: sha256sum -c SHA256SUMS
