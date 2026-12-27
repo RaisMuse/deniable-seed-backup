@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>24 Words — deniable BIP39 seed backup</title>
+<meta name="description" content="Your 24 words + a password generate a tiny file. Any password yields a valid phrase; only the right one yields yours. Offline tool, no dependencies.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background:#0b0f14; color:#e6edf3; line-height:1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  h1 { font-size: 2.1rem; line-height:1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 10px; }
+  p { margin: 10px 0; color:#c9d4e0; }
+  .lead { font-size: 1.12rem; }
+  .warn { background:#2a1a08; border:1px solid #b7791f; border-radius:12px;
+          padding:16px 18px; margin:28px 0; }
+  .warn strong { color:#f5c66b; }
+  .card { background:#111820; border:1px solid #22303f; border-radius:12px;
+          padding:20px; margin:20px 0; }
+  .btn { display:inline-block; background:#1f9d55; color:#fff; text-decoration:none;
+         font-weight:700; padding:14px 22px; border-radius:10px; margin:6px 0 4px; }
+  .btn:hover { background:#25b562; }
+  code, .hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                font-size:.86rem; word-break: break-all; }
+  .hash { display:block; background:#0b0f14; border:1px solid #22303f;
+          border-radius:8px; padding:12px; margin:10px 0; }
+  ol, ul { padding-left: 22px; color:#c9d4e0; }
+  li { margin: 6px 0; }
+  a { color:#58a6ff; }
+  footer { margin-top:56px; padding-top:20px; border-top:1px solid #22303f;
+           color:#8b9bab; font-size:.92rem; }
+  .tag { display:inline-block; border:1px solid #22303f; border-radius:999px;
+         padding:2px 12px; font-size:.82rem; color:#8b9bab; margin-bottom:16px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">experimental · open source · offline</span>
+  <h1>24 Words — deniable BIP39 seed backup</h1>
+  <p class="lead">Your 24 words + a password generate a tiny file
+  (32 or 48 bytes). Later, the file + the password generate the words back.
+  <strong>Any password generates 24 valid BIP39 words — only the right one
+  generates yours.</strong> There is no wrong-password error, because there
+  is no verification at all.</p>
+
+  <div class="warn">
+    <strong>⚠️ Never type your real words into a website — including this one.</strong>
+    This page is presentation and download only. The real tool is the
+    downloaded file, opened <strong>offline</strong> (airplane mode) on a
+    trusted device. A hosted page can serve tampered code without you
+    noticing.
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Download the tool</h2>
+    <p>Single HTML file, no dependencies, no network, no storage.</p>
+    <a class="btn" href="ferramenta-24-palavras.html" download>⬇ ferramenta-24-palavras.html</a>
+    <p>Verify the SHA-256 before use:</p>
+    <span class="hash">7ef81a51490c6e354f11e48f9e8267946790a504599434b222e9225ea81e76d4</span>
+    <ul>
+      <li>macOS / Linux: <code>shasum -a 256 ferramenta-24-palavras.html</code></li>
+      <li>Windows: <code>certutil -hashfile ferramenta-24-palavras.html SHA256</code></li>
+    </ul>
+    <p>If the hash does not match, do not use it — download again from the
+    <a href="https://github.com/RaisMuse/deniable-seed-backup">repository</a>.</p>
+  </div>
+
+  <h2>How to use</h2>
+  <ol>
+    <li>Download the tool and verify the hash above.</li>
+    <li>Open the file offline (airplane mode) on a trusted device.</li>
+    <li>Generate the file in <strong>salted mode</strong> (the default) with
+        a strong, unique password — it is the weakest link.</li>
+    <li>Keep copies of the file in two different places and
+        <strong>test recovery immediately</strong>, with the right password
+        and a wrong one.</li>
+    <li>Write a wallet identifier (fingerprint or first address) next to
+        the backup to verify future recovery. It does not reveal the
+        words.</li>
+  </ol>
+  <p>Lose the file or forget the password = lose access. There is no reset.</p>
+
+  <h2>How it works</h2>
+  <p>24 BIP39 words are 32 bytes of entropy. The password derives a key
+  with PBKDF2-HMAC-SHA256 (4 million iterations) and the file is the entropy
+  XOR the key — no header, no authentication. Recovery inverts the XOR, so
+  any password produces a valid phrase. The math is known (deniable
+  encryption, Seed XOR, BIP39 passphrase); the contribution here is the
+  simple, auditable package.</p>
+
+  <h2>Honest limits</h2>
+  <ul>
+    <li>A weak or reused password defeats the system — treat the tool's
+        strength meter as a floor, not a guarantee.</li>
+    <li>A compromised device (malware, screen recording, cloud clipboard)
+        defeats any design.</li>
+    <li>Whoever has the file and knows your addresses can test passwords
+        and check on-chain balances.</li>
+    <li>For large amounts, also consider a BIP39 passphrase, Seed XOR,
+        SLIP39 or multisig.</li>
+  </ul>
+
+  <footer>
+    Code, frozen specification, test vectors and full audit on
+    <a href="https://github.com/RaisMuse/deniable-seed-backup">GitHub</a>.
+    Found a flaw? See the repository <code>SECURITY.md</code> — and never
+    report with real words or files. · <a href="index.html">Português</a>
+  </footer>
+</main>
+</body>
+</html>

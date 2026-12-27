@@ -1,5 +1,7 @@
 # 24 Palavras — backup negável de seed BIP39
 
+**Português** · [English](README.en.md)
+
 > **Status: experimental. Não use com valores que você não pode perder sem
 > antes testar o ciclo completo gerar → recuperar com senha certa e errada,
 > e ler o modelo de ameaça abaixo.**
@@ -64,4 +66,4 @@ multisig — este projeto é uma camada de backup, não uma carteira.
 
 ## Licença
 
-A definir antes da primeira release pública.
+MIT — veja [LICENSE](LICENSE).

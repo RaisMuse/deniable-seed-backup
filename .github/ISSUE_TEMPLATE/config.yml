@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Falha de segurança (reporte privado)
+    url: https://github.com/RaisMuse/deniable-seed-backup/blob/main/SECURITY.md
+    about: Não abra issue pública com falha explorável — siga o SECURITY.md. Nunca envie palavras, senhas ou arquivos reais.
